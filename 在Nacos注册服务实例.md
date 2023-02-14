@@ -58,3 +58,28 @@ public void deregister(Registration registration) {
 		log.info("De-registration finished.");
 }
 ```
+
+# 1. Spring Cloud的服务实例定义
+```java
+public interface ServiceInstance {
+    default String getInstanceId() {
+        return null;
+    }
+
+    String getServiceId();
+
+    String getHost();
+
+    int getPort();
+
+    boolean isSecure();
+
+    URI getUri();
+
+    Map<String, String> getMetadata();
+
+    default String getScheme() {
+        return null;
+    }
+}
+```
